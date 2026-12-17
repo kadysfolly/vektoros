@@ -37,12 +37,13 @@ jobs:
       - name: Compiler l'ISO VektorOS via Docker (Arch Linux + archiso)
         run: |
           mkdir -p out
+          test -f .github/workflows/build-vektoros-iso.sh
           docker run --rm --privileged \
             -v "$PWD:/repo" \
             -e OUT_DIR=/repo/out \
             -e WORK_DIR=/tmp/vektor-work \
             archlinux:latest \
-            bash -c "chmod +x /repo/build-vektoros-iso.sh && /repo/build-vektoros-iso.sh"
+            bash -c "chmod +x /repo/.github/workflows/build-vektoros-iso.sh && /repo/.github/workflows/build-vektoros-iso.sh"
           ls -lh out/
 
       - name: Publier l'ISO dans GitHub Releases
