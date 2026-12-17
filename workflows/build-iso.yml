@@ -1,0 +1,61 @@
+# ==============================================================================
+# .github/workflows/build-iso.yml
+# Compile GRATUITEMENT la vraie ISO VektorOS 26.1 Gaming (~3,8 Go) dans le cloud
+# sans avoir besoin de Linux sur votre PC !
+#
+# Mode d'emploi (3 minutes) :
+#   1. Créez un dépôt gratuit sur https://github.com/new (ex: mon-vektoros)
+#   2. Envoyez tous les fichiers du kit .zip dans ce dépôt (y compris .github/)
+#   3. Allez dans l'onglet "Actions" -> "Build VektorOS Gaming ISO" -> "Run workflow"
+#   4. Attendez ~20 min, puis téléchargez votre .iso dans "Releases" !
+# ==============================================================================
+
+name: Build VektorOS Gaming ISO
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Récupérer le code source
+        uses: actions/checkout@v4
+
+      - name: Libérer de l'espace disque sur le runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h
+
+      - name: Compiler l'ISO VektorOS via Docker (Arch Linux + archiso)
+        run: |
+          mkdir -p out
+          docker run --rm --privileged \
+            -v "$PWD:/repo" \
+            -e OUT_DIR=/repo/out \
+            -e WORK_DIR=/tmp/vektor-work \
+            archlinux:latest \
+            bash -c "chmod +x /repo/build-vektoros-iso.sh && /repo/build-vektoros-iso.sh"
+          ls -lh out/
+
+      - name: Publier l'ISO dans GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: vektoros-26.1-${{ github.run_number }}
+          name: VektorOS 26.1 Gaming ISO (Build #${{ github.run_number }})
+          body: |
+            Image disque bootable **VektorOS 26.1 Gaming** (UEFI + BIOS, x86_64).
+            - Bureau KDE Plasma 6 en français (AZERTY), style Windows
+            - Installable sur PC (SSD/HDD) ou utilisable en Live USB
+            - Gravez avec **Rufus**, **balenaEtcher** ou copiez sur une clé **Ventoy**
+          files: |
+            out/*.iso
+            out/SHA256SUMS.txt
+          prerelease: false
