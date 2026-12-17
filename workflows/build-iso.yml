@@ -46,6 +46,14 @@ jobs:
             bash -c "chmod +x /repo/.github/workflows/build-vektoros-iso.sh && /repo/.github/workflows/build-vektoros-iso.sh"
           ls -lh out/
 
+      - name: Découper l'ISO pour respecter la limite GitHub Releases
+        run: |
+          iso_file="$(find out -maxdepth 1 -type f -name '*.iso' -print -quit)"
+          test -n "$iso_file"
+          split --bytes=1900M --numeric-suffixes=1 --suffix-length=2 \
+            "$iso_file" "$iso_file.part-"
+          ls -lh out/*.iso.part-*
+
       - name: Publier l'ISO dans GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
@@ -56,7 +64,9 @@ jobs:
             - Bureau KDE Plasma 6 en français (AZERTY), style Windows
             - Installable sur PC (SSD/HDD) ou utilisable en Live USB
             - Gravez avec **Rufus**, **balenaEtcher** ou copiez sur une clé **Ventoy**
+
+            **Reconstituer l'ISO :** téléchargez toutes les pièces `.iso.part-*` dans le même dossier, puis lancez `cat *.iso.part-* > VektorOS.iso` dans Linux, macOS ou Git Bash. Vérifiez ensuite que le SHA-256 de `VektorOS.iso` correspond à celui indiqué dans `SHA256SUMS.txt`.
           files: |
-            out/*.iso
+            out/*.iso.part-*
             out/SHA256SUMS.txt
           prerelease: false
