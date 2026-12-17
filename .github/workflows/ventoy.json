@@ -1,0 +1,39 @@
+{
+  "control": [
+    {
+      "VTOY_DEFAULT_MENU_MODE": "0"
+    },
+    {
+      "VTOY_FILT_DOT_UNDERSCORE_FILE": "1"
+    },
+    {
+      "VTOY_MENU_TIMEOUT": "8"
+    },
+    {
+      "VTOY_DEFAULT_IMAGE": "/ISO/vektoros-26.1-gaming-x86_64.iso"
+    }
+  ],
+  "persistence": [
+    {
+      "image": "/ISO/vektoros-26.1-gaming-x86_64.iso",
+      "backend": [
+        "/persistence/vektor_persist_64G.dat"
+      ],
+      "autosel": 1
+    }
+  ],
+  "menu_alias": [
+    {
+      "image": "/ISO/vektoros-26.1-gaming-x86_64.iso",
+      "alias": "VektorOS 26.1 Gaming (Live USB / Installer sur PC)"
+    },
+    {
+      "image": "/ISO/Windows11_ToGo.vhdx",
+      "alias": "Windows 11 To Go (Fortnite, GTA Online — Anti-Cheat EAC/BattlEye)"
+    },
+    {
+      "image": "/ISO/vektoros-core-x86_64.iso",
+      "alias": "VektorOS Core 1.0 (Noyau bare-metal léger x86_64)"
+    }
+  ]
+}

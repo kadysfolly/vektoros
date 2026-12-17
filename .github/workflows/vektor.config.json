@@ -1,0 +1,20 @@
+{
+  "username": "Joueur",
+  "hostname": "vektor-usb",
+  "accent": "cobalt",
+  "wallpaper": "vektor",
+  "taskbarAlign": "center",
+  "transparency": true,
+  "animations": true,
+  "gameMode": false,
+  "autoGameMode": true,
+  "showFpsOverlay": false,
+  "zramEnabled": true,
+  "usbPreload": true,
+  "cpuGovernor": "performance",
+  "volume": 72,
+  "brightness": 95,
+  "wifiEnabled": true,
+  "bluetoothEnabled": true,
+  "fastBoot": false
+}
